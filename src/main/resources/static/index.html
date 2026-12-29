@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RailBerth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="menubar">
+    <a class="brand" href="/">
+      <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="RailBerth logo">
+        <circle cx="24" cy="24" r="24" fill="#1d4ed8"/>
+        <rect x="14" y="9" width="20" height="22" rx="6" fill="#ffffff"/>
+        <rect x="17" y="13" width="14" height="8" rx="2" fill="#1d4ed8"/>
+        <circle cx="19" cy="26" r="2" fill="#f59e0b"/>
+        <circle cx="29" cy="26" r="2" fill="#f59e0b"/>
+        <path d="M16 40 L20 31 M32 40 L28 31" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M15 36 H33 M13 40 H35" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>RailBerth</span>
+    </a>
+    <div class="menu">
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+      <a href="#contact" id="navContact" data-i18n="contact">Contact us</a>
+      <a href="#feedback" id="navFeedback" data-i18n="feedback">Feedback</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>RailBerth</h1>
+    <p class="sub" data-i18n="tagline">Can't get a full berth? Find it in pieces.</p>
+    <div class="scene">
+      <div class="smoke"><i></i><i></i><i></i><i></i></div>
+      <svg class="train" viewBox="0 0 520 150" role="img" aria-label="Train">
+        <g fill="#1d4ed8">
+          <rect x="10" y="40" width="150" height="76" rx="10"/>
+          <rect x="168" y="40" width="150" height="76" rx="10"/>
+          <rect x="326" y="40" width="150" height="76" rx="10"/>
+        </g>
+        <g fill="#ffffff">
+          <rect x="24" y="54" width="30" height="26" rx="4"/>
+          <rect x="66" y="54" width="30" height="26" rx="4"/>
+          <rect x="108" y="54" width="30" height="26" rx="4"/>
+          <rect x="182" y="54" width="30" height="26" rx="4"/>
+          <rect x="224" y="54" width="30" height="26" rx="4"/>
+          <rect x="266" y="54" width="30" height="26" rx="4"/>
+          <rect x="340" y="54" width="30" height="26" rx="4"/>
+          <rect x="382" y="54" width="30" height="26" rx="4"/>
+          <rect x="424" y="54" width="30" height="26" rx="4"/>
+        </g>
+        <rect x="10" y="92" width="466" height="8" fill="#f59e0b"/>
+        <path d="M476 52 h24 q16 0 16 22 v42 h-40 z" fill="#1e40af"/>
+        <rect x="486" y="60" width="18" height="22" rx="4" fill="#ffffff"/>
+        <g fill="#0f172a" class="wheels">
+          <circle cx="50" cy="122" r="9"/>
+          <circle cx="120" cy="122" r="9"/>
+          <circle cx="208" cy="122" r="9"/>
+          <circle cx="278" cy="122" r="9"/>
+          <circle cx="366" cy="122" r="9"/>
+          <circle cx="436" cy="122" r="9"/>
+          <circle cx="492" cy="122" r="9"/>
+        </g>
+      </svg>
+      <div class="track"></div>
+    </div>
+  </header>
+
+  <main>
+    <form id="searchForm" class="search">
+      <input id="train" data-i18n-placeholder="trainPlaceholder" placeholder="Train number (e.g. 12301)" pattern="\d{5}" required>
+      <input id="date" type="date" required>
+      <select id="cls">
+        <option>SL</option>
+        <option>3A</option>
+        <option>2A</option>
+      </select>
+      <button type="submit" data-i18n="search">Find seats</button>
+    </form>
+
+    <div id="results" aria-live="polite"></div>
+
+    <section id="contact" class="panel" hidden>
+      <h2 data-i18n="contact">Contact us</h2>
+      <p data-i18n="contactText">Questions or ideas? Write to us at the email below.</p>
+      <p><a href="mailto:nirajkumar9772@gmail.com">nirajkumar9772@gmail.com</a></p>
+    </section>
+
+    <section id="feedback" class="panel" hidden>
+      <h2 data-i18n="feedback">Feedback</h2>
+      <form id="feedbackForm">
+        <textarea id="fbText" rows="4" data-i18n-placeholder="fbPlaceholder" placeholder="Tell us what to improve" required></textarea>
+        <button type="submit" data-i18n="fbSend">Send feedback</button>
+      </form>
+      <p id="fbThanks" class="thanks" hidden data-i18n="fbThanks">Thanks for your feedback!</p>
+    </section>
+  </main>
+
+  <footer data-i18n="footer">
+    This is not the official IRCTC app. Booking is done on IRCTC.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

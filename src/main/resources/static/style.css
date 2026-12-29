@@ -1,0 +1,286 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  margin: 0;
+}
+.menubar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: rgba(239, 246, 255, 0.7);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.5);
+  box-shadow: 0 2px 12px rgba(30, 58, 138, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+.logo {
+  width: 36px;
+  height: 36px;
+}
+.menu {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.menu a {
+  color: #334155;
+  text-decoration: none;
+  font-weight: 500;
+}
+.menu a:hover {
+  color: #1d4ed8;
+}
+.menu select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 14px;
+}
+.hero {
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 60%, #ffffff 100%);
+  padding: 48px 20px 40px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 44px;
+  margin: 0 0 8px;
+  color: #1e3a8a;
+}
+.sub {
+  color: #475569;
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Moving train scene */
+.scene {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 56px auto 0;
+}
+.train {
+  width: 100%;
+  display: block;
+  animation: chug 0.5s ease-in-out infinite alternate;
+}
+@keyframes chug {
+  from { transform: scaleX(-1) translateY(0); }
+  to { transform: scaleX(-1) translateY(-2px); }
+}
+.track {
+  height: 14px;
+  margin-top: -18px;
+  border-top: 4px solid #94a3b8;
+  background: repeating-linear-gradient(90deg, #78716c 0 14px, transparent 14px 40px);
+  background-size: 40px 8px;
+  background-repeat: repeat-x;
+  background-position: 0 6px;
+  animation: slide 0.4s linear infinite;
+}
+@keyframes slide {
+  from { background-position: 0 6px; }
+  to { background-position: 40px 6px; }
+}
+.smoke {
+  position: absolute;
+  left: 6%;
+  top: 20px;
+  width: 40px;
+  height: 60px;
+}
+.smoke i {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  opacity: 0;
+  animation: puff 2.4s ease-out infinite;
+}
+.smoke i:nth-child(2) { animation-delay: 0.6s; }
+.smoke i:nth-child(3) { animation-delay: 1.2s; }
+.smoke i:nth-child(4) { animation-delay: 1.8s; }
+@keyframes puff {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0.8; }
+  100% { transform: translate(40px, -70px) scale(2.4); opacity: 0; }
+}
+
+main {
+  max-width: 640px;
+  margin: 24px auto 40px;
+  padding: 0 16px;
+  position: relative;
+}
+.search {
+  display: grid;
+  gap: 10px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  margin-bottom: 16px;
+}
+input, select, button, textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 16px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #0f172a;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #3b82f6;
+}
+button {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+}
+button:hover {
+  background: #1e40af;
+}
+.note {
+  background: #eff6ff;
+  color: #1e3a8a;
+  border: 1px solid #bfdbfe;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.warn {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.panel {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* Ticket cards */
+.card {
+  position: relative;
+  background-color: #fef9e1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%231d4ed8'/%3E%3Crect x='14' y='9' width='20' height='22' rx='6' fill='%23fff'/%3E%3Crect x='17' y='13' width='14' height='8' rx='2' fill='%231d4ed8'/%3E%3Ccircle cx='19' cy='26' r='2' fill='%23f59e0b'/%3E%3Ccircle cx='29' cy='26' r='2' fill='%23f59e0b'/%3E%3Cpath d='M15 36H33M13 40H35' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 120px;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+  border-left: 6px solid #1d4ed8;
+  overflow: hidden;
+}
+/* Washes the logo out so the text stays easy to read. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(254, 249, 225, 0.92);
+  pointer-events: none;
+}
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+.card h3 {
+  margin: 0 0 14px;
+  color: #1e3a8a;
+}
+.tear {
+  position: relative;
+  border-top: 2px dashed #94a3b8;
+  margin: 0 -18px 14px;
+}
+.tear::before,
+.tear::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f8fafc;
+  z-index: 2;
+}
+.tear::before {
+  left: -11px;
+}
+.tear::after {
+  right: -11px;
+}
+.card p {
+  margin: 6px 0;
+  font-weight: 600;
+}
+.ok {
+  color: #166534;
+  background: #dcfce7;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+.card a, .panel a {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.card a {
+  display: inline-block;
+  margin-top: 8px;
+}
+.card {
+  padding-bottom: 38px;
+}
+/* Happy Journey, bottom right of every ticket */
+.card .joy {
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+  font-size: 22px;
+  color: #b4bac4;
+  text-shadow: 0 0 3px #ffffff, 0 0 8px #ffffff;
+}
+.thanks {
+  color: #166534;
+}
+
+footer {
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+  padding: 24px 16px 40px;
+}
